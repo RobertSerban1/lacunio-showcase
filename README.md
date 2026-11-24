@@ -1,0 +1,166 @@
+<p align="center">
+  <img src="screenshots/01-landing.jpg" alt="Lacunio – landing page" width="100%">
+</p>
+
+<h1 align="center">Lacunio</h1>
+<p align="center"><b>See every month where your invoices lose you money.</b></p>
+<p align="center">
+  <a href="https://lacunio.onrender.com"><b>▶ Live demo</b></a> &nbsp;·&nbsp;
+  <a href="README.ro.md">Română</a> &nbsp;·&nbsp;
+  <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a>
+</p>
+
+> **The source code is private.** This repository presents the project: what it does, how it is built and what it
+> looks like. Access to the code can be granted on request (for example for a technical interview) – see [Contact](#contact).
+
+---
+
+## What it is
+
+Lacunio is an invoice audit application for Romanian companies. It reads the invoices a company **issues and receives
+through e-Factura** (the national e-invoicing system run by ANAF, UBL 2.1 / CIUS-RO), compares every month with the
+previous ones, with the company's contracts and with public registries, and shows **where money is being lost** –
+each finding with the exact invoice lines it was calculated from.
+
+When the invoices alone cannot settle a point (was this price increase agreed?), Lacunio asks – once. The answer
+becomes a rule and the question is not asked again. When it finds a problem, it **proposes** what to do (for example
+a ready-to-send email asking a supplier for a credit note) – it never sends, issues or changes anything by itself.
+
+It is built for companies with many recurring invoices: maintenance, security, cleaning, rentals, IT, subscriptions.
+
+## Try it
+
+**[lacunio.onrender.com](https://lacunio.onrender.com) → “Try the demo”** – no account, no email. The demo opens two
+fictitious companies with 15 months of invoices and a guided tour of every screen, in Romanian or English.
+
+<sub>Hosted on a free plan: after 15 minutes without visitors the server sleeps, and the first visit takes about a minute.
+All companies, partners and invoices in the demo are fictitious.</sub>
+
+<p align="center"><img src="screenshots/03-report.png" alt="Monthly report" width="100%"></p>
+
+## What it finds
+
+About **60 deterministic checks**, grouped in five categories:
+
+| | Category | Examples |
+|---|---|---|
+| **A** | **Unbilled revenue** | work delivered but missing from an invoice, a month skipped, a client billed below the contract or below what other clients pay, a cancelled invoice never re-issued, a misplaced decimal point on your own invoice |
+| **B** | **Overpayment** | the same invoice received twice (also under a different number), the same period billed twice, a cancelled subscription still billed, an advance never deducted, a supplier above the contracted rate, the same item cheaper from another supplier |
+| **C** | **Margin erosion** | a supplier's price rose but your price to the client did not, an item resold below cost, discounts that keep growing |
+| **D** | **Risk** | a new bank account on a supplier's invoice, a supplier or client inactive in the ANAF register, VAT rates that do not match the delivery date, invoice totals that do not add up, an exchange rate far from the BNR rate, an invoice sent late to e-Factura or rejected by it |
+| **E** | **Review** | prices unchanged for a long time while inflation (INS consumer price index) rose, a contract that renews automatically soon, a client buying less, a client you depend on too much |
+
+Every finding is tracked through **four figures that are never mixed**: *Identified* (calculated by Lacunio),
+*Confirmed* (verified by the user), *Corrected* (shown by the following months' invoices, calculated – not ticked) and
+*Recovered* (money the user confirms actually came in).
+
+## Beyond the findings
+
+- **Where you can raise prices** – clients whose prices fell behind inflation, other clients or the contract, with the
+  yearly gain, the reason in figures, a simulation (“+5% on prices below inflation”) and a draft email to the client.
+- **Your suppliers & Claim money back** – what you paid each supplier, every price increase compared with inflation,
+  and one email per supplier for everything they invoiced on top of what was due.
+- **Your clients** – revenue, share, discounts, prices that went up or down, the cost visible in supplier invoices.
+- **Subscriptions** – a register of everything paid monthly or periodically, overlaps and upcoming renewals.
+- **Due dates** – what is due to be collected and paid in the next 30 days, week by week.
+- **Contracts** – contract rates (with yearly indexation) checked against the invoices; contracts can be **read
+  automatically** from PDF, Word or scanned images (OCR in 8 languages), with the doubtful parts flagged.
+- **Monthly pack** – one PDF for the accountant with everything confirmed; a PDF and Excel dossier for each finding.
+- **Trends** – the figures month by month and a yearly summary.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Findings with evidence](screenshots/04-findings.png) **Findings**, each with its evidence | ![Questions](screenshots/05-questions.png) **Questions** – asked once, then remembered |
+| ![Where you can raise prices](screenshots/06-where-to-raise-prices.png) **Where you can raise prices**, with simulation | ![Suppliers](screenshots/07-suppliers-claims.png) **Suppliers** and money to claim back |
+| ![Subscriptions](screenshots/08-subscriptions.png) **Subscriptions register** | ![Trends](screenshots/09-trends.png) **Trends** month by month |
+| ![Contracts](screenshots/10-contracts.png) **Contracts** checked against invoices | ![Guided tour](screenshots/11-guided-tour.png) **Guided tour** for first-time users |
+| ![Dark mode](screenshots/12-report-dark.png) **Dark mode** | ![English](screenshots/15-report-english.png) **English** interface |
+
+<p align="center">
+  <img src="screenshots/13-mobile-report.png" alt="Mobile – report" width="32%">
+  &nbsp;
+  <img src="screenshots/14-mobile-questions.png" alt="Mobile – questions" width="32%">
+</p>
+<p align="center"><sub>Responsive from 360 px phones to large desktop screens.</sub></p>
+
+## Architecture
+
+```mermaid
+flowchart LR
+    SPV["ANAF e-Factura (SPV)<br/>OAuth 2.0"] --> API
+    Upload["XML / ZIP upload"] --> API
+    UI["Web app<br/>React + TypeScript"] <--> API["API server<br/>Python · FastAPI"]
+    API --> Engine["Audit engine<br/>deterministic rules + SQL"]
+    Engine --> DB[("PostgreSQL<br/>Row-Level Security<br/>per company")]
+    API --> Reg["Public registries<br/>ANAF · BNR rates · INS inflation"]
+    API --> Docs["PDF & Excel<br/>dossiers, monthly pack, export"]
+    API --> OCR["Contract reader<br/>PDF · Word · OCR (Tesseract)"]
+```
+
+- **Deterministic by design.** Every check is a fixed rule over invoice data, verifiable line by line: the same invoices
+  always give the same findings. Amounts are never produced by a language model.
+- **Isolation is enforced by the database, not by the code.** Each request runs as a restricted role with the current
+  company set on the connection; PostgreSQL Row-Level Security policies filter every table.
+- **One engine, two databases.** The same checks run on SQLite (command line, tests) and PostgreSQL (server); a test
+  verifies both give identical findings.
+
+## Tech stack
+
+| Area | Technologies |
+|---|---|
+| Backend | Python, FastAPI, Uvicorn, psycopg 3, lxml, Jinja2 |
+| Database | PostgreSQL 17 (Row-Level Security, triggers, SECURITY DEFINER functions), SQLite |
+| Frontend | React, TypeScript, Vite – no component library, custom design system (light/dark) |
+| Documents | ReportLab (PDF), openpyxl (Excel) |
+| Contract reading | PDFium, Tesseract OCR (8 languages), rule-based extraction |
+| Integrations | ANAF e-Factura via OAuth 2.0 (implemented and tested against a simulated ANAF server), ANAF public register, BNR exchange rates, INS consumer price index |
+| Security | scrypt, Fernet encryption, CSP/HSTS, Have I Been Pwned (k-anonymity) |
+| Infrastructure | Docker, Render (Frankfurt), Neon PostgreSQL (Frankfurt), GitHub Actions |
+| Testing & quality | pytest, fuzzing, Bandit, pip-audit, npm audit, OWASP ZAP |
+
+## Engineering highlights
+
+- **Security**
+  - passwords hashed with scrypt; weak and breached passwords refused (local list + k-anonymity breach check);
+  - session cookies `HttpOnly`, `Secure`, `SameSite=Strict`, `__Host-` prefix; strict Content-Security-Policy and HSTS;
+  - brute-force throttles stored in the database; bank accounts on invoices encrypted at rest;
+  - an append-only activity log per account that the application cannot modify;
+  - hardened XML/ZIP parsing (no DTD or external entities, size and zip-bomb limits), fuzzed with thousands of
+    malformed and malicious files;
+  - automated tests that check **every** API endpoint has an access guard and refuses strangers, including
+    object-level authorization (OWASP API1 / BOLA).
+- **Privacy (GDPR)** – data export in JSON and Excel, account deletion, privacy policy, terms and data processing
+  agreement; administrators see accounts, never other people's companies or invoices.
+- **Testing** – 338 automated tests, a generator of fictitious invoices with planted problems and their later
+  corrections, and a volume test with 7,560 invoices to keep false alarms low.
+- **Continuous integration** – on every push: tests on PostgreSQL 17, Bandit, pip-audit, npm audit, an OWASP ZAP scan
+  and the frontend build; scheduled jobs keep the BNR exchange rates and the INS inflation index up to date.
+- **Performance** – results cached per company and invalidated by database triggers on any change; on a 7,560-invoice
+  company the first report went from 139 s to about 1 s.
+- **Product details** – Romanian and English everywhere (including emails and PDFs), light and dark themes, a guided
+  tour, and undo for accidental answers and uploads.
+
+## In numbers
+
+| | |
+|---|---|
+| Checks | ~60 |
+| API endpoints | 66 |
+| Automated tests | 338 |
+| Python | ~17,600 lines |
+| TypeScript | ~9,600 lines |
+| Interface languages | 2 (Romanian, English) |
+| Contract languages | 8 |
+
+## Contact
+
+**Robert Serban** – serbanrobert43@yahoo.com
+
+The source code is kept private. For a technical interview I can give read access to the repository.
+
+---
+
+<sub>© 2026 Robert Serban. All rights reserved. See [LICENSE](LICENSE).</sub>
