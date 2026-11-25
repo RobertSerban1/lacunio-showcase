@@ -131,10 +131,13 @@ flowchart LR
   - hardened XML/ZIP parsing (no DTD or external entities, size and zip-bomb limits), fuzzed with thousands of
     malformed and malicious files;
   - automated tests that check **every** API endpoint has an access guard and refuses strangers, including
-    object-level authorization (OWASP API1 / BOLA).
-- **Privacy (GDPR)** – data export in JSON and Excel, account deletion, privacy policy, terms and data processing
-  agreement; administrators see accounts, never other people's companies or invoices.
-- **Testing** – 338 automated tests, a generator of fictitious invoices with planted problems and their later
+    object-level authorization (OWASP API1 / BOLA);
+  - knowing a company's tax ID is never enough: each company is tied to the account that added it, and the automatic
+    e-Factura connection asks ANAF, before keeping any key, whether the certificate used has SPV rights for that tax ID –
+    without them nothing is stored, no invoice is fetched and the attempt is logged.
+- **Privacy (GDPR)** – data export in JSON and Excel, account and company deletion, privacy policy, terms and data
+  processing agreement; administrators see accounts, never other people's companies or invoices.
+- **Testing** – 340 automated tests, a generator of fictitious invoices with planted problems and their later
   corrections, and a volume test with 7,560 invoices to keep false alarms low.
 - **Continuous integration** – on every push: tests on PostgreSQL 17, Bandit, pip-audit, npm audit, an OWASP ZAP scan
   and the frontend build; scheduled jobs keep the BNR exchange rates and the INS inflation index up to date.
@@ -149,7 +152,7 @@ flowchart LR
 |---|---|
 | Checks | ~60 |
 | API endpoints | 66 |
-| Automated tests | 338 |
+| Automated tests | 340 |
 | Python | ~17,600 lines |
 | TypeScript | ~9,600 lines |
 | Interface languages | 2 (Romanian, English) |

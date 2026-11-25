@@ -133,10 +133,13 @@ flowchart LR
   - citirea XML/ZIP întărită (fără DTD sau entități externe, limite de mărime și împotriva „bombelor” de dezarhivare),
     încercată cu mii de fișiere stricate și răuvoitoare;
   - teste automate care verifică dacă **fiecare** adresă a API-ului are paznic și refuză străinii, inclusiv autorizarea
-    la nivel de obiect (OWASP API1 / BOLA).
-- **Protecția datelor (GDPR)** – exportul datelor în JSON și Excel, ștergerea contului, politica de confidențialitate,
+    la nivel de obiect (OWASP API1 / BOLA);
+  - CUI-ul unei firme nu ajunge niciodată: fiecare firmă e legată de contul care a adăugat-o, iar conectarea automată la
+    e-Factura întreabă ANAF, înainte să păstreze vreo cheie, dacă certificatul folosit are drept pe SPV-ul acelui CUI – fără
+    drept nu se păstrează nimic, nu se aduce nicio factură, iar încercarea rămâne în jurnal.
+- **Protecția datelor (GDPR)** – exportul datelor în JSON și Excel, ștergerea contului sau a unei firme, politica de confidențialitate,
   termenii și acordul de prelucrare; administratorul vede conturile, niciodată firmele sau facturile altora.
-- **Teste** – 338 de teste automate, un generator de facturi fictive cu probleme plantate (și îndreptările lor din lunile
+- **Teste** – 340 de teste automate, un generator de facturi fictive cu probleme plantate (și îndreptările lor din lunile
   următoare) și o probă de volum cu 7.560 de facturi, ca alarmele false să rămână puține.
 - **Integrare continuă** – la fiecare urcare: testele pe PostgreSQL 17, Bandit, pip-audit, npm audit, o scanare OWASP ZAP
   și construirea interfeței; sarcini programate țin la zi cursurile BNR și indicele inflației INS.
@@ -151,7 +154,7 @@ flowchart LR
 |---|---|
 | Verificări | ~60 |
 | Adrese API | 66 |
-| Teste automate | 338 |
+| Teste automate | 340 |
 | Python | ~17.600 de rânduri |
 | TypeScript | ~9.600 de rânduri |
 | Limbile interfeței | 2 (română, engleză) |
