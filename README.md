@@ -18,8 +18,9 @@
 
 ## What it is
 
-Lacunio is an invoice audit application for Romanian companies. It reads the invoices a company **issues and receives
-through e-Factura** (the national e-invoicing system run by ANAF, UBL 2.1 / CIUS-RO), compares every month with the
+Lacunio is a **business process automation** for Romanian companies: it automates the monthly audit of the invoices a
+company **issues and receives
+through e-Factura** (the national e-invoicing system run by ANAF, UBL 2.1 / CIUS-RO). It compares every month with the
 previous ones, with the company's contracts and with public registries, and shows **where money is being lost** –
 each finding with the exact invoice lines it was calculated from.
 
@@ -29,7 +30,21 @@ a ready-to-send email asking a supplier for a credit note) – it never sends, i
 
 It is built for companies with many recurring invoices: maintenance, security, cleaning, rentals, IT, subscriptions.
 
+### Where AI is used
+
+- **Reading documents on its own:** contracts uploaded as PDF, Word or scanned images are read automatically with
+  neural-network OCR (Tesseract, LSTM models, 8 languages), including skewed, noisy or rotated scans; the rates, dates,
+  indexation and notice periods are then extracted and linked to the invoices.
+- **Optional language model:** the same contract reading can run through an LLM (Anthropic API, structured output),
+  implemented and tested, switched off on the public demo.
+- **Not for the money:** every amount comes from deterministic rules and SQL, verifiable line by line – a model never
+  decides what was lost.
+
 ## Try it
+
+> **An idea showcase, not a public service.** The site is a working presentation of the idea with fictitious data.
+> Public sign-ups are disabled on purpose: real invoices contain personal and financial data, and accepting them
+> would require a legal operator, a data processing agreement with every company and backed-up hosting (GDPR).
 
 **[lacunio.onrender.com](https://lacunio.onrender.com) → “Try the demo”** – no account, no email. The demo opens two
 fictitious companies with 15 months of invoices and a guided tour of every screen, in Romanian or English.
@@ -115,7 +130,7 @@ flowchart LR
 | Database | PostgreSQL 17 (Row-Level Security, triggers, SECURITY DEFINER functions), SQLite |
 | Frontend | React, TypeScript, Vite – no component library, custom design system (light/dark) |
 | Documents | ReportLab (PDF), openpyxl (Excel) |
-| Contract reading | PDFium, Tesseract OCR (8 languages), rule-based extraction |
+| AI & documents | Tesseract OCR (neural-network LSTM models, 8 languages), optional LLM extraction (Anthropic API, structured output), PDFium, rule-based extraction |
 | Integrations | ANAF e-Factura via OAuth 2.0 (implemented and tested against a simulated ANAF server), ANAF public register, BNR exchange rates, INS consumer price index |
 | Security | scrypt, Fernet encryption, CSP/HSTS, Have I Been Pwned (k-anonymity) |
 | Infrastructure | Docker, Render (Frankfurt), Neon PostgreSQL (Frankfurt), GitHub Actions |

@@ -18,8 +18,8 @@
 
 ## Ce este
 
-Lacunio e o aplicație de audit al facturilor pentru firmele din România. Citește facturile pe care firma le **emite și
-le primește prin e-Factura** (sistemul ANAF, UBL 2.1 / CIUS-RO), compară fiecare lună cu cele dinainte, cu contractele
+Lacunio e o **automatizare a unui proces de business** pentru firmele din România: automatizează auditul lunar al
+facturilor pe care firma le **emite și le primește prin e-Factura** (sistemul ANAF, UBL 2.1 / CIUS-RO). Compară fiecare lună cu cele dinainte, cu contractele
 firmei și cu registrele publice și arată **unde se pierd bani** – fiecare constatare cu liniile de factură exacte din
 care a fost calculată.
 
@@ -29,7 +29,21 @@ email gata scris, prin care ceri furnizorului o notă de credit); nu trimite, nu
 
 E gândită pentru firme cu multe facturi recurente: mentenanță, pază, curățenie, închirieri, IT, abonamente.
 
+### Unde se folosește AI
+
+- **Citește singură documentele:** contractele încărcate ca PDF, Word sau poze scanate sunt citite automat cu OCR pe
+  rețele neuronale (Tesseract, modele LSTM, 8 limbi), inclusiv scanări strâmbe, cu zgomot sau întoarse; apoi tarifele,
+  datele, indexarea și preavizul sunt extrase și legate de facturi.
+- **Model de limbaj, opțional:** aceeași citire a contractelor poate trece printr-un LLM (API Anthropic, ieșire
+  structurată), implementată și testată, oprită pe demo-ul public.
+- **Nu pentru bani:** fiecare sumă vine din reguli fixe și SQL, verificabile rând cu rând – un model nu decide niciodată
+  ce s-a pierdut.
+
 ## Încearcă
+
+> **O prezentare a ideii, nu un serviciu public.** Site-ul e o prezentare funcțională a ideii, cu date fictive.
+> Crearea de conturi e oprită intenționat: facturile reale conțin date personale și financiare, iar primirea lor ar
+> cere un operator legal, un acord de prelucrare cu fiecare firmă și găzduire cu copii de siguranță (GDPR).
 
 **[lacunio.onrender.com](https://lacunio.onrender.com) → „Încearcă demo”** – fără cont și fără email. Demo-ul deschide
 două firme fictive, cu 15 luni de facturi, și un tur ghidat prin fiecare ecran, în română sau engleză.
@@ -115,7 +129,7 @@ flowchart LR
 | Baza de date | PostgreSQL 17 (Row-Level Security, triggere, funcții SECURITY DEFINER), SQLite |
 | Interfața | React, TypeScript, Vite – fără bibliotecă de componente, sistem de design propriu (luminos/întunecat) |
 | Documente | ReportLab (PDF), openpyxl (Excel) |
-| Citirea contractelor | PDFium, Tesseract OCR (8 limbi), extragere pe bază de reguli |
+| AI și documente | Tesseract OCR (modele LSTM pe rețele neuronale, 8 limbi), extragere opțională cu LLM (API Anthropic, ieșire structurată), PDFium, extragere pe bază de reguli |
 | Integrări | ANAF e-Factura prin OAuth 2.0 (implementată și testată cu un server ANAF simulat), registrul public ANAF, cursurile BNR, indicele prețurilor de consum INS |
 | Securitate | scrypt, criptare Fernet, CSP/HSTS, Have I Been Pwned (k-anonimitate) |
 | Infrastructură | Docker, Render (Frankfurt), Neon PostgreSQL (Frankfurt), GitHub Actions |
