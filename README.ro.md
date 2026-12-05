@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://lacunio.onrender.com"><b>▶ Demo live</b></a> &nbsp;·&nbsp;
   <a href="README.md">English</a> &nbsp;·&nbsp;
+  <a href="#radarul-de-prețuri">Radarul de prețuri</a> &nbsp;·&nbsp;
   <a href="#capturi-de-ecran">Capturi de ecran</a> &nbsp;·&nbsp;
   <a href="#arhitectura">Arhitectura</a>
 </p>
@@ -55,7 +56,7 @@ Toate firmele, partenerii și facturile din demo sunt fictive.</sub>
 
 ## Ce găsește
 
-Aproximativ **60 de verificări deterministe**, în cinci categorii:
+Aproximativ **70 de verificări deterministe**, în cinci categorii:
 
 | | Categoria | Exemple |
 |---|---|---|
@@ -82,6 +83,28 @@ Fiecare constatare e urmărită prin **patru numere care nu se amestecă nicioda
   automat** din PDF, Word sau scanări (OCR în 8 limbi), cu părțile nesigure semnalate.
 - **Pachetul lunii** – un PDF pentru contabil cu tot ce s-a confirmat; câte un dosar PDF și Excel pentru fiecare constatare.
 - **Evoluție** – cifrele lună de lună și bilanțul anului.
+
+## Radarul de prețuri
+
+Lacunio verifică și, în mod automat, dacă produsele de pe facturile furnizorilor se găsesc mai ieftin în altă parte. Un
+robot separat, **radarul de prețuri**, caută același produs în magazinele online din România și în achizițiile publice din
+**SEAP** (ce a plătit statul), iar ecranul Furnizori arată prețul pieței, economia pe an și argumentul gata scris pentru
+furnizor.
+
+- **Același produs, nu unul asemănător.** Fiecare denumire de produs primește o amprentă: cod de bare, cod de model,
+  marcă, mărime și pachet, original sau compatibil, parfum sau variantă. O potrivire e *identică* (același cod de bare),
+  *sigură* (același cod de model puternic, aceeași marcă și stare) sau *probabilă* – și doar atunci utilizatorul e
+  întrebat o dată: „E același produs?”.
+- **Gândit să meargă gratuit.** Indexul de produse se face din hărțile site-urilor, cataloagele publice ale magazinelor
+  (WooCommerce, Gomag) și arhiva Common Crawl (interogată cu DuckDB), stă într-o bază SQLite comprimată și se caută local;
+  un magazin e întrebat doar de prețul de azi al unui produs anume. Prețurile se citesc doar din datele structurate
+  schema.org, pe bucată și fără TVA, ca pe factură.
+- **Privat din proiectare.** Din Lacunio pleacă doar codurile produselor (marca, codul de model, codul de bare) –
+  niciodată denumirea de pe factură, firma, furnizorul, prețul sau cantitatea. Un job GitHub Actions actualizează
+  săptămânal prețurile și le publică în baza de date; când deschizi pagina, nu pleacă nicio cerere spre magazine.
+- **Politicos și legal.** Respectă robots.txt, lasă pauze între cereri, are un buget săptămânal pe magazin, nu folosește
+  proxy-uri sau deghizări, respectă rezervarea pentru extragerea de date (TDM) din legea europeană, iar pagina publică
+  `/radar` explică cum îl poate opri un site.
 
 ## Capturi de ecran
 
@@ -112,6 +135,7 @@ flowchart LR
     API --> Reg["Registre publice<br/>ANAF · cursuri BNR · inflație INS"]
     API --> Docs["PDF și Excel<br/>dosare, pachetul lunii, export"]
     API --> OCR["Cititorul de contracte<br/>PDF · Word · OCR (Tesseract)"]
+    Radar["Radarul de prețuri<br/>magazine online · SEAP<br/>job săptămânal"] -->|prețurile pieței| DB
 ```
 
 - **Determinist, prin construcție.** Fiecare verificare e o regulă fixă aplicată datelor din facturi, verificabilă rând cu
@@ -133,6 +157,7 @@ flowchart LR
 | Integrări | ANAF e-Factura prin OAuth 2.0 (implementată și testată cu un server ANAF simulat), registrul public ANAF, cursurile BNR, indicele prețurilor de consum INS |
 | Securitate | scrypt, criptare Fernet, CSP/HSTS, Have I Been Pwned (k-anonimitate) |
 | Infrastructură | Docker, Render (Frankfurt), Neon PostgreSQL (Frankfurt), GitHub Actions |
+| Radarul de prețuri | SQLite, DuckDB (indexul Common Crawl), Playwright, hărțile site-urilor, date structurate schema.org, GitHub Actions |
 | Teste și calitate | pytest, fuzzing, Bandit, pip-audit, npm audit, OWASP ZAP |
 
 ## Ce merită remarcat tehnic
@@ -153,7 +178,7 @@ flowchart LR
     drept nu se păstrează nimic, nu se aduce nicio factură, iar încercarea rămâne în jurnal.
 - **Protecția datelor (GDPR)** – exportul datelor în JSON și Excel, ștergerea contului sau a unei firme, politica de confidențialitate,
   termenii și acordul de prelucrare; administratorul vede conturile, niciodată firmele sau facturile altora.
-- **Teste** – 340 de teste automate, un generator de facturi fictive cu probleme plantate (și îndreptările lor din lunile
+- **Teste** – 406 teste automate, un generator de facturi fictive cu probleme plantate (și îndreptările lor din lunile
   următoare) și o probă de volum cu 7.560 de facturi, ca alarmele false să rămână puține.
 - **Integrare continuă** – la fiecare urcare: testele pe PostgreSQL 17, Bandit, pip-audit, npm audit, o scanare OWASP ZAP
   și construirea interfeței; sarcini programate țin la zi cursurile BNR și indicele inflației INS.
@@ -166,11 +191,11 @@ flowchart LR
 
 | | |
 |---|---|
-| Verificări | ~60 |
-| Adrese API | 66 |
-| Teste automate | 340 |
-| Python | ~17.600 de rânduri |
-| TypeScript | ~9.600 de rânduri |
+| Verificări | ~70 |
+| Adrese API | 70 |
+| Teste automate | 406 |
+| Python | ~28.400 de rânduri |
+| TypeScript | ~12.000 de rânduri |
 | Limbile interfeței | 2 (română, engleză) |
 | Limbile contractelor | 8 |
 

@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://lacunio.onrender.com"><b>▶ Live demo</b></a> &nbsp;·&nbsp;
   <a href="README.ro.md">Română</a> &nbsp;·&nbsp;
+  <a href="#price-radar">Price radar</a> &nbsp;·&nbsp;
   <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
   <a href="#architecture">Architecture</a>
 </p>
@@ -56,7 +57,7 @@ All companies, partners and invoices in the demo are fictitious.</sub>
 
 ## What it finds
 
-About **60 deterministic checks**, grouped in five categories:
+About **70 deterministic checks**, grouped in five categories:
 
 | | Category | Examples |
 |---|---|---|
@@ -83,6 +84,27 @@ Every finding is tracked through **four figures that are never mixed**: *Identif
   automatically** from PDF, Word or scanned images (OCR in 8 languages), with the doubtful parts flagged.
 - **Monthly pack** – one PDF for the accountant with everything confirmed; a PDF and Excel dossier for each finding.
 - **Trends** – the figures month by month and a yearly summary.
+
+## Price radar
+
+Lacunio also checks, automatically, whether the products on supplier invoices can be bought cheaper elsewhere. A
+separate crawler, the **price radar**, looks for the same product in Romanian online stores and in **SEAP** public
+procurement (what the state paid), and the Suppliers screen shows the market price, the yearly saving and a
+ready-to-send argument for the supplier.
+
+- **The same product, not a similar one.** Every product title gets a fingerprint: barcode, model code, brand, size and
+  pack, original or compatible, scent or variant. A match is either *identical* (same barcode), *certain* (same strong
+  model code, brand and condition) or *probable* – and only then the user is asked once: "Is this the same product?".
+- **Built to run for free.** The index of store products is built from sitemaps, public store catalogs (WooCommerce,
+  Gomag) and the Common Crawl archive (queried with DuckDB), stored in a compressed SQLite database and searched locally;
+  a store is contacted only for today's price of a specific product. Prices are read only from schema.org structured
+  data, per unit and without VAT, as on the invoice.
+- **Private by design.** Only product codes (brand, model code, barcode) leave Lacunio – never the invoice text, the
+  company, the supplier, the price or the quantity. A weekly GitHub Actions job refreshes the prices and publishes them
+  to the database; opening the page sends no request to any store.
+- **Polite and lawful.** It respects robots.txt, waits between requests, keeps a weekly budget per store, never uses
+  proxies or disguises, honours the EU text and data mining opt-out, and a public `/radar` page explains how a site can
+  stop it.
 
 ## Screenshots
 
@@ -113,6 +135,7 @@ flowchart LR
     API --> Reg["Public registries<br/>ANAF · BNR rates · INS inflation"]
     API --> Docs["PDF & Excel<br/>dossiers, monthly pack, export"]
     API --> OCR["Contract reader<br/>PDF · Word · OCR (Tesseract)"]
+    Radar["Price radar<br/>online stores · SEAP<br/>weekly job"] -->|market prices| DB
 ```
 
 - **Deterministic by design.** Every check is a fixed rule over invoice data, verifiable line by line: the same invoices
@@ -134,6 +157,7 @@ flowchart LR
 | Integrations | ANAF e-Factura via OAuth 2.0 (implemented and tested against a simulated ANAF server), ANAF public register, BNR exchange rates, INS consumer price index |
 | Security | scrypt, Fernet encryption, CSP/HSTS, Have I Been Pwned (k-anonymity) |
 | Infrastructure | Docker, Render (Frankfurt), Neon PostgreSQL (Frankfurt), GitHub Actions |
+| Price radar | SQLite, DuckDB (Common Crawl index), Playwright, sitemaps, schema.org structured data, GitHub Actions |
 | Testing & quality | pytest, fuzzing, Bandit, pip-audit, npm audit, OWASP ZAP |
 
 ## Engineering highlights
@@ -152,7 +176,7 @@ flowchart LR
     without them nothing is stored, no invoice is fetched and the attempt is logged.
 - **Privacy (GDPR)** – data export in JSON and Excel, account and company deletion, privacy policy, terms and data
   processing agreement; administrators see accounts, never other people's companies or invoices.
-- **Testing** – 340 automated tests, a generator of fictitious invoices with planted problems and their later
+- **Testing** – 406 automated tests, a generator of fictitious invoices with planted problems and their later
   corrections, and a volume test with 7,560 invoices to keep false alarms low.
 - **Continuous integration** – on every push: tests on PostgreSQL 17, Bandit, pip-audit, npm audit, an OWASP ZAP scan
   and the frontend build; scheduled jobs keep the BNR exchange rates and the INS inflation index up to date.
@@ -165,11 +189,11 @@ flowchart LR
 
 | | |
 |---|---|
-| Checks | ~60 |
-| API endpoints | 66 |
-| Automated tests | 340 |
-| Python | ~17,600 lines |
-| TypeScript | ~9,600 lines |
+| Checks | ~70 |
+| API endpoints | 70 |
+| Automated tests | 406 |
+| Python | ~28,400 lines |
+| TypeScript | ~12,000 lines |
 | Interface languages | 2 (Romanian, English) |
 | Contract languages | 8 |
 
