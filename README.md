@@ -68,8 +68,10 @@ About **70 deterministic checks**, grouped in five categories:
 | **E** | **Review** | prices unchanged for a long time while inflation (INS consumer price index) rose, a contract that renews automatically soon, a client buying less, a client you depend on too much |
 
 Every finding is tracked through **four figures that are never mixed**: *Identified* (calculated by Lacunio),
-*Confirmed* (verified by the user), *Corrected* (shown by the following months' invoices, calculated – not ticked) and
-*Recovered* (money the user confirms actually came in).
+*Confirmed* (verified by the user), *Corrected* (shown by the following months' invoices, calculated – not ticked) and,
+kept apart, *Still lost per month* (calculated: the recurring losses not yet fixed, with a 12-month projection that follows
+each item's billing period and stops at the end of the contract tariff; nothing to enter by hand, and corrected invoices are
+never shown as money received).
 
 ## Beyond the findings
 
@@ -176,10 +178,10 @@ flowchart LR
     without them nothing is stored, no invoice is fetched and the attempt is logged.
 - **Privacy (GDPR)** – data export in JSON and Excel, account and company deletion, privacy policy, terms and data
   processing agreement; administrators see accounts, never other people's companies or invoices.
-- **Testing** – 406 automated tests, a generator of fictitious invoices with planted problems and their later
+- **Testing** – 600 automated tests, a generator of fictitious invoices with planted problems and their later
   corrections, and a volume test with 7,560 invoices to keep false alarms low.
-- **Continuous integration** – on every push: tests on PostgreSQL 17, Bandit, pip-audit, npm audit, an OWASP ZAP scan
-  and the frontend build; scheduled jobs keep the BNR exchange rates and the INS inflation index up to date.
+- **Continuous integration** – nightly when the Python code changed (tests on PostgreSQL 17, Bandit, pip-audit), weekly
+  OWASP ZAP scan, npm audit and the frontend build when the interface changes; scheduled jobs keep the BNR exchange rates and the INS inflation index up to date.
 - **Performance** – results cached per company and invalidated by database triggers on any change; on a 7,560-invoice
   company the first report went from 139 s to about 1 s.
 - **Product details** – Romanian and English everywhere (including emails and PDFs), light and dark themes, a guided
@@ -191,9 +193,9 @@ flowchart LR
 |---|---|
 | Checks | ~70 |
 | API endpoints | 70 |
-| Automated tests | 406 |
-| Python | ~28,400 lines |
-| TypeScript | ~12,000 lines |
+| Automated tests | 600 |
+| Python | ~32,600 lines |
+| TypeScript | ~12,900 lines |
 | Interface languages | 2 (Romanian, English) |
 | Contract languages | 8 |
 

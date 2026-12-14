@@ -67,8 +67,10 @@ Aproximativ **70 de verificări deterministe**, în cinci categorii:
 | **E** | **Revizuire cerută** | prețuri neschimbate de mult timp deși inflația (IPC, INS) a crescut, un contract care se prelungește automat curând, un client care cumpără mai puțin, un client de care depinzi prea mult |
 
 Fiecare constatare e urmărită prin **patru numere care nu se amestecă niciodată**: *Identificat* (calculat de Lacunio),
-*Confirmat* (verificat de om), *Corectat* (se vede din facturile lunilor următoare: calculat, nu bifat) și *Recuperat*
-(bani despre care omul confirmă că au intrat efectiv).
+*Confirmat* (verificat de om), *Corectat* (se vede din facturile lunilor următoare: calculat, nu bifat) și, separat,
+*Se pierde încă, pe lună* (calculat: pierderile care se repetă și nu sunt încă îndreptate, cu proiecția pe 12 luni, care ține
+cont de perioada de facturare a fiecărui articol și se oprește la sfârșitul tarifului din contract; nimic de completat de mână,
+iar facturile corectate nu sunt prezentate drept bani încasați).
 
 ## Pe lângă constatări
 
@@ -178,10 +180,10 @@ flowchart LR
     drept nu se păstrează nimic, nu se aduce nicio factură, iar încercarea rămâne în jurnal.
 - **Protecția datelor (GDPR)** – exportul datelor în JSON și Excel, ștergerea contului sau a unei firme, politica de confidențialitate,
   termenii și acordul de prelucrare; administratorul vede conturile, niciodată firmele sau facturile altora.
-- **Teste** – 406 teste automate, un generator de facturi fictive cu probleme plantate (și îndreptările lor din lunile
+- **Teste** – 600 de teste automate, un generator de facturi fictive cu probleme plantate (și îndreptările lor din lunile
   următoare) și o probă de volum cu 7.560 de facturi, ca alarmele false să rămână puține.
-- **Integrare continuă** – la fiecare urcare: testele pe PostgreSQL 17, Bandit, pip-audit, npm audit, o scanare OWASP ZAP
-  și construirea interfeței; sarcini programate țin la zi cursurile BNR și indicele inflației INS.
+- **Integrare continuă** – în fiecare noapte în care s-a schimbat codul Python (testele pe PostgreSQL 17, Bandit, pip-audit),
+  săptămânal o scanare OWASP ZAP, iar npm audit și construirea interfeței când se schimbă interfața; sarcini programate țin la zi cursurile BNR și indicele inflației INS.
 - **Viteză** – rezultatele ținute minte pe firmă și invalidate de triggere la orice schimbare; la o firmă cu 7.560 de
   facturi, primul raport a scăzut de la 139 s la circa 1 s.
 - **Detalii de produs** – română și engleză peste tot (inclusiv emailuri și PDF-uri), aspect luminos și întunecat, tur
@@ -193,9 +195,9 @@ flowchart LR
 |---|---|
 | Verificări | ~70 |
 | Adrese API | 70 |
-| Teste automate | 406 |
-| Python | ~28.400 de rânduri |
-| TypeScript | ~12.000 de rânduri |
+| Teste automate | 600 |
+| Python | ~32.600 de rânduri |
+| TypeScript | ~12.900 de rânduri |
 | Limbile interfeței | 2 (română, engleză) |
 | Limbile contractelor | 8 |
 
