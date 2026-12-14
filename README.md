@@ -57,7 +57,7 @@ All companies, partners and invoices in the demo are fictitious.</sub>
 
 ## What it finds
 
-About **70 deterministic checks**, grouped in five categories:
+About **75 deterministic checks**, grouped in five categories:
 
 | | Category | Examples |
 |---|---|---|
@@ -191,7 +191,7 @@ flowchart LR
 
 | | |
 |---|---|
-| Checks | ~70 |
+| Checks | ~75 |
 | API endpoints | 70 |
 | Automated tests | 600 |
 | Python | ~32,600 lines |

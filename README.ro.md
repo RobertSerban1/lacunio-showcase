@@ -56,7 +56,7 @@ Toate firmele, partenerii și facturile din demo sunt fictive.</sub>
 
 ## Ce găsește
 
-Aproximativ **70 de verificări deterministe**, în cinci categorii:
+Aproximativ **75 de verificări deterministe**, în cinci categorii:
 
 | | Categoria | Exemple |
 |---|---|---|
@@ -193,7 +193,7 @@ flowchart LR
 
 | | |
 |---|---|
-| Verificări | ~70 |
+| Verificări | ~75 |
 | Adrese API | 70 |
 | Teste automate | 600 |
 | Python | ~32.600 de rânduri |
