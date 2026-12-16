@@ -80,6 +80,9 @@ iar facturile corectate nu sunt prezentate drept bani încasați).
   singur email pe furnizor pentru tot ce ți-a facturat peste ce era datorat.
 - **Clienții tăi** – facturat, partea din venit, reducerile, prețurile crescute sau scăzute, costul văzut în facturi.
 - **Abonamente** – registrul a tot ce se plătește lunar sau periodic, suprapunerile și reînnoirile care urmează.
+- **Marfă și licențe** – ce cumperi ca să vinzi mai departe față de ce ajunge pe facturile tale: licențe plătite
+  și nefacturate nimănui, o achiziție pentru un client (după adresa de livrare sau comandă) nerefacturată, marfă care nu
+  iese din stoc; același produs legat și sub alt nume sau în alt ambalaj (bax, rolă la metru), întrebat o dată când nu e sigur.
 - **Scadențe** – ce ai de încasat și de plătit în următoarele 30 de zile, pe săptămâni.
 - **Contracte** – tarifele din contracte (cu indexare anuală) verificate față de facturi; contractele se pot **citi
   automat** din PDF, Word sau scanări (OCR în 8 limbi), cu părțile nesigure semnalate.
@@ -116,6 +119,7 @@ furnizor.
 | ![Unde poți scumpi](screenshots/06-where-to-raise-prices.png) **Unde poți scumpi**, cu simulare | ![Furnizori](screenshots/07-suppliers-claims.png) **Furnizori** și banii de cerut înapoi |
 | ![Abonamente](screenshots/08-subscriptions.png) **Registrul abonamentelor** | ![Evoluție](screenshots/09-trends.png) **Evoluția** lună de lună |
 | ![Contracte](screenshots/10-contracts.png) **Contractele**, verificate față de facturi | ![Tur ghidat](screenshots/11-guided-tour.png) **Turul ghidat** pentru cine intră prima dată |
+| ![Marfă și licențe](screenshots/16-goods-and-licences.png) **Marfă și licențe** – ce cumperi față de ce facturezi | |
 | ![Aspect întunecat](screenshots/12-report-dark.png) **Aspect întunecat** | ![Engleză](screenshots/15-report-english.png) Interfața în **engleză** |
 
 <p align="center">
@@ -180,7 +184,7 @@ flowchart LR
     drept nu se păstrează nimic, nu se aduce nicio factură, iar încercarea rămâne în jurnal.
 - **Protecția datelor (GDPR)** – exportul datelor în JSON și Excel, ștergerea contului sau a unei firme, politica de confidențialitate,
   termenii și acordul de prelucrare; administratorul vede conturile, niciodată firmele sau facturile altora.
-- **Teste** – 600 de teste automate, un generator de facturi fictive cu probleme plantate (și îndreptările lor din lunile
+- **Teste** – 695 de teste automate, un generator de facturi fictive cu probleme plantate (și îndreptările lor din lunile
   următoare) și o probă de volum cu 7.560 de facturi, ca alarmele false să rămână puține.
 - **Integrare continuă** – în fiecare noapte în care s-a schimbat codul Python (testele pe PostgreSQL 17, Bandit, pip-audit),
   săptămânal o scanare OWASP ZAP, iar npm audit și construirea interfeței când se schimbă interfața; sarcini programate țin la zi cursurile BNR și indicele inflației INS.
@@ -195,8 +199,8 @@ flowchart LR
 |---|---|
 | Verificări | ~75 |
 | Adrese API | 70 |
-| Teste automate | 600 |
-| Python | ~32.600 de rânduri |
+| Teste automate | 695 |
+| Python | ~35.600 de rânduri |
 | TypeScript | ~12.900 de rânduri |
 | Limbile interfeței | 2 (română, engleză) |
 | Limbile contractelor | 8 |

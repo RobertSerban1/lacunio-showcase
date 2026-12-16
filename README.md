@@ -81,6 +81,9 @@ never shown as money received).
   and one email per supplier for everything they invoiced on top of what was due.
 - **Your clients** – revenue, share, discounts, prices that went up or down, the cost visible in supplier invoices.
 - **Subscriptions** – a register of everything paid monthly or periodically, overlaps and upcoming renewals.
+- **Goods & licences** – what you buy to sell on versus what reaches your invoices: licences paid for and invoiced to
+  no one, a purchase for a client (by delivery address or order) never re-invoiced, stock that does not go out; the same
+  product linked under another name or pack (box, cable roll sold by the metre), asked once when unsure.
 - **Due dates** – what is due to be collected and paid in the next 30 days, week by week.
 - **Contracts** – contract rates (with yearly indexation) checked against the invoices; contracts can be **read
   automatically** from PDF, Word or scanned images (OCR in 8 languages), with the doubtful parts flagged.
@@ -116,6 +119,7 @@ ready-to-send argument for the supplier.
 | ![Where you can raise prices](screenshots/06-where-to-raise-prices.png) **Where you can raise prices**, with simulation | ![Suppliers](screenshots/07-suppliers-claims.png) **Suppliers** and money to claim back |
 | ![Subscriptions](screenshots/08-subscriptions.png) **Subscriptions register** | ![Trends](screenshots/09-trends.png) **Trends** month by month |
 | ![Contracts](screenshots/10-contracts.png) **Contracts** checked against invoices | ![Guided tour](screenshots/11-guided-tour.png) **Guided tour** for first-time users |
+| ![Goods and licences](screenshots/16-goods-and-licences.png) **Goods & licences** – what you buy versus what you invoice | |
 | ![Dark mode](screenshots/12-report-dark.png) **Dark mode** | ![English](screenshots/15-report-english.png) **English** interface |
 
 <p align="center">
@@ -178,7 +182,7 @@ flowchart LR
     without them nothing is stored, no invoice is fetched and the attempt is logged.
 - **Privacy (GDPR)** – data export in JSON and Excel, account and company deletion, privacy policy, terms and data
   processing agreement; administrators see accounts, never other people's companies or invoices.
-- **Testing** – 600 automated tests, a generator of fictitious invoices with planted problems and their later
+- **Testing** – 695 automated tests, a generator of fictitious invoices with planted problems and their later
   corrections, and a volume test with 7,560 invoices to keep false alarms low.
 - **Continuous integration** – nightly when the Python code changed (tests on PostgreSQL 17, Bandit, pip-audit), weekly
   OWASP ZAP scan, npm audit and the frontend build when the interface changes; scheduled jobs keep the BNR exchange rates and the INS inflation index up to date.
@@ -193,8 +197,8 @@ flowchart LR
 |---|---|
 | Checks | ~75 |
 | API endpoints | 70 |
-| Automated tests | 600 |
-| Python | ~32,600 lines |
+| Automated tests | 695 |
+| Python | ~35,600 lines |
 | TypeScript | ~12,900 lines |
 | Interface languages | 2 (Romanian, English) |
 | Contract languages | 8 |
