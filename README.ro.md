@@ -66,14 +66,18 @@ Aproximativ **75 de verificări deterministe**, în cinci categorii:
 | **D** | **Risc** | cont bancar nou pe factura unui furnizor, furnizor sau client inactiv la ANAF, cote de TVA care nu se potrivesc cu data livrării, totaluri care nu se leagă, curs valutar departe de cel BNR, factură trimisă târziu în e-Factura sau respinsă |
 | **E** | **Revizuire cerută** | prețuri neschimbate de mult timp deși inflația (IPC, INS) a crescut, un contract care se prelungește automat curând, un client care cumpără mai puțin, un client de care depinzi prea mult |
 
-Fiecare constatare e urmărită prin **patru numere care nu se amestecă niciodată**: *Identificat* (calculat de Lacunio),
-*Confirmat* (verificat de om), *Corectat* (se vede din facturile lunilor următoare: calculat, nu bifat) și, separat,
-*Se pierde încă, pe lună* (calculat: pierderile care se repetă și nu sunt încă îndreptate, cu proiecția pe 12 luni, care ține
-cont de perioada de facturare a fiecărui articol și se oprește la sfârșitul tarifului din contract; nimic de completat de mână,
-iar facturile corectate nu sunt prezentate drept bani încasați).
+Fiecare constatare e urmărită prin **trei numere care nu se amestecă niciodată**: *Identificat* (calculat de Lacunio),
+*Confirmat* (verificat de om) și, separat, *Se pierde încă, pe lună* (calculat: pierderile care se repetă și nu sunt încă
+îndreptate, cu proiecția pe 12 luni, care ține cont de perioada de facturare a fiecărui articol și se oprește la sfârșitul
+tarifului din contract; nimic de completat de mână). Nu există un total „recuperat”: facturile nu arată plățile. În schimb,
+o problemă confirmată **se închide singură** când facturile lunilor următoare arată îndreptarea (o notă de credit, factura
+lipsă, prețul revenit), cu documentul alături, pentru contabil; una rezolvată fără document se închide cu un clic („Am
+rezolvat altfel”), iar o problemă care revine e semnalată din nou.
 
 ## Pe lângă constatări
 
+- **Ce faci luna asta** – o singură listă de acțiuni făcută din constatări (întâi riscurile, apoi banii de cerut, de
+  încasat sau de negociat), fiecare cu dovada și pasul următor: răspunde, copiază emailul propus, facturează sau verifică.
 - **Unde poți scumpi** – clienții la care prețul a rămas în urma inflației, a celorlalți clienți sau a contractului, cu
   câștigul pe an, motivul în cifre, o simulare („+5% la prețurile sub inflație”) și emailul către client.
 - **Furnizorii tăi și Cere banii înapoi** – cât ai plătit fiecărui furnizor, fiecare scumpire față de inflație și un
@@ -83,6 +87,8 @@ iar facturile corectate nu sunt prezentate drept bani încasați).
 - **Marfă și licențe** – ce cumperi ca să vinzi mai departe față de ce ajunge pe facturile tale: licențe plătite
   și nefacturate nimănui, o achiziție pentru un client (după adresa de livrare sau comandă) nerefacturată, marfă care nu
   iese din stoc; același produs legat și sub alt nume sau în alt ambalaj (bax, rolă la metru), întrebat o dată când nu e sigur.
+  Mai multe facturi se reconciliază deodată (flux maxim de cost minim, scris de mână), materialele unei lucrări sunt judecate
+  împreună, întârzierea obișnuită a refacturării se învață pe client, iar orice învață Lacunio se poate corecta sau anula.
 - **Scadențe** – ce ai de încasat și de plătit în următoarele 30 de zile, pe săptămâni.
 - **Contracte** – tarifele din contracte (cu indexare anuală) verificate față de facturi; contractele se pot **citi
   automat** din PDF, Word sau scanări (OCR în 8 limbi), cu părțile nesigure semnalate.
@@ -164,7 +170,7 @@ flowchart LR
 | Securitate | scrypt, criptare Fernet, CSP/HSTS, Have I Been Pwned (k-anonimitate) |
 | Infrastructură | Docker, Render (Frankfurt), Neon PostgreSQL (Frankfurt), GitHub Actions |
 | Radarul de prețuri | SQLite, DuckDB (indexul Common Crawl), Playwright, hărțile site-urilor, date structurate schema.org, GitHub Actions |
-| Teste și calitate | pytest, fuzzing, Bandit, pip-audit, npm audit, OWASP ZAP |
+| Teste și calitate | pytest, fuzzing, Bandit, pip-audit, npm audit, Gitleaks, OWASP ZAP |
 
 ## Ce merită remarcat tehnic
 
@@ -174,6 +180,9 @@ flowchart LR
   - cookie-uri de sesiune `HttpOnly`, `Secure`, `SameSite=Strict`, cu prefixul `__Host-`; Content-Security-Policy strictă
     și HSTS;
   - frânele împotriva ghicitului parolelor țin în baza de date; conturile bancare de pe facturi sunt păstrate criptat;
+  - rolurile bazei de date întărite (fără acces public, fără tabele temporare, limite de timp și de conexiuni pe rol), iar
+    un test verifică că fiecare tabel cu date de firmă are Row-Level Security;
+  - Gitleaks caută în fiecare noapte secrete scăpate în tot istoricul Git;
   - un jurnal de activitate pe cont, în care se poate doar adăuga: aplicația nu-l poate modifica;
   - citirea XML/ZIP întărită (fără DTD sau entități externe, limite de mărime și împotriva „bombelor” de dezarhivare),
     încercată cu mii de fișiere stricate și răuvoitoare;
@@ -184,12 +193,13 @@ flowchart LR
     drept nu se păstrează nimic, nu se aduce nicio factură, iar încercarea rămâne în jurnal.
 - **Protecția datelor (GDPR)** – exportul datelor în JSON și Excel, ștergerea contului sau a unei firme, politica de confidențialitate,
   termenii și acordul de prelucrare; administratorul vede conturile, niciodată firmele sau facturile altora.
-- **Teste** – 695 de teste automate, un generator de facturi fictive cu probleme plantate (și îndreptările lor din lunile
+- **Teste** – 737 de teste automate, un generator de facturi fictive cu probleme plantate (și îndreptările lor din lunile
   următoare) și o probă de volum cu 7.560 de facturi, ca alarmele false să rămână puține.
-- **Integrare continuă** – în fiecare noapte în care s-a schimbat codul Python (testele pe PostgreSQL 17, Bandit, pip-audit),
+- **Integrare continuă** – în fiecare noapte în care s-a schimbat codul Python (testele pe PostgreSQL 17, Bandit, pip-audit, Gitleaks),
   săptămânal o scanare OWASP ZAP, iar npm audit și construirea interfeței când se schimbă interfața; sarcini programate țin la zi cursurile BNR și indicele inflației INS.
 - **Viteză** – rezultatele ținute minte pe firmă și invalidate de triggere la orice schimbare; la o firmă cu 7.560 de
-  facturi, primul raport a scăzut de la 139 s la circa 1 s.
+  facturi, primul raport a scăzut de la 139 s la circa 1 s; verificările unei luni fac acum cu o treime mai puține drumuri
+  până la baza de date (281 → 183).
 - **Detalii de produs** – română și engleză peste tot (inclusiv emailuri și PDF-uri), aspect luminos și întunecat, tur
   ghidat și „Anulează” pentru un răspuns sau o încărcare făcute din greșeală.
 
@@ -198,10 +208,10 @@ flowchart LR
 | | |
 |---|---|
 | Verificări | ~75 |
-| Adrese API | 70 |
-| Teste automate | 695 |
-| Python | ~35.600 de rânduri |
-| TypeScript | ~12.900 de rânduri |
+| Adrese API | 75 |
+| Teste automate | 737 |
+| Python | ~37.000 de rânduri |
+| TypeScript | ~16.400 de rânduri |
 | Limbile interfeței | 2 (română, engleză) |
 | Limbile contractelor | 8 |
 

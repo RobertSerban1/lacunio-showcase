@@ -67,14 +67,18 @@ About **75 deterministic checks**, grouped in five categories:
 | **D** | **Risk** | a new bank account on a supplier's invoice, a supplier or client inactive in the ANAF register, VAT rates that do not match the delivery date, invoice totals that do not add up, an exchange rate far from the BNR rate, an invoice sent late to e-Factura or rejected by it |
 | **E** | **Review** | prices unchanged for a long time while inflation (INS consumer price index) rose, a contract that renews automatically soon, a client buying less, a client you depend on too much |
 
-Every finding is tracked through **four figures that are never mixed**: *Identified* (calculated by Lacunio),
-*Confirmed* (verified by the user), *Corrected* (shown by the following months' invoices, calculated – not ticked) and,
-kept apart, *Still lost per month* (calculated: the recurring losses not yet fixed, with a 12-month projection that follows
-each item's billing period and stops at the end of the contract tariff; nothing to enter by hand, and corrected invoices are
-never shown as money received).
+Every finding is tracked through **three figures that are never mixed**: *Identified* (calculated by Lacunio),
+*Confirmed* (verified by the user) and, kept apart, *Still lost per month* (calculated: the recurring losses not yet
+fixed, with a 12-month projection that follows each item's billing period and stops at the end of the contract tariff;
+nothing to enter by hand). There is no "recovered" total: invoices do not show payments. Instead, a confirmed problem
+**closes by itself** when the following months' invoices show the fix (a credit note, the missing invoice, the price
+back to normal), with that document attached for the accountant; one fixed without a document is closed with one click
+("Settled another way"), and a problem that comes back is flagged again.
 
 ## Beyond the findings
 
+- **This month's to-do list** – one list of actions built from the findings (risks first, then money to claim, collect
+  or negotiate), each with its evidence and the next step: answer, copy the drafted email, invoice, or check.
 - **Where you can raise prices** – clients whose prices fell behind inflation, other clients or the contract, with the
   yearly gain, the reason in figures, a simulation (“+5% on prices below inflation”) and a draft email to the client.
 - **Your suppliers & Claim money back** – what you paid each supplier, every price increase compared with inflation,
@@ -83,7 +87,9 @@ never shown as money received).
 - **Subscriptions** – a register of everything paid monthly or periodically, overlaps and upcoming renewals.
 - **Goods & licences** – what you buy to sell on versus what reaches your invoices: licences paid for and invoiced to
   no one, a purchase for a client (by delivery address or order) never re-invoiced, stock that does not go out; the same
-  product linked under another name or pack (box, cable roll sold by the metre), asked once when unsure.
+  product linked under another name or pack (box, cable roll sold by the metre), asked once when unsure. Many invoices
+  are reconciled at once (a hand-written min-cost max-flow), the materials of one job are judged together, each client's
+  usual re-invoicing delay is learned, and everything Lacunio learns can be corrected or undone.
 - **Due dates** – what is due to be collected and paid in the next 30 days, week by week.
 - **Contracts** – contract rates (with yearly indexation) checked against the invoices; contracts can be **read
   automatically** from PDF, Word or scanned images (OCR in 8 languages), with the doubtful parts flagged.
@@ -164,7 +170,7 @@ flowchart LR
 | Security | scrypt, Fernet encryption, CSP/HSTS, Have I Been Pwned (k-anonymity) |
 | Infrastructure | Docker, Render (Frankfurt), Neon PostgreSQL (Frankfurt), GitHub Actions |
 | Price radar | SQLite, DuckDB (Common Crawl index), Playwright, sitemaps, schema.org structured data, GitHub Actions |
-| Testing & quality | pytest, fuzzing, Bandit, pip-audit, npm audit, OWASP ZAP |
+| Testing & quality | pytest, fuzzing, Bandit, pip-audit, npm audit, Gitleaks, OWASP ZAP |
 
 ## Engineering highlights
 
@@ -172,6 +178,9 @@ flowchart LR
   - passwords hashed with scrypt; weak and breached passwords refused (local list + k-anonymity breach check);
   - session cookies `HttpOnly`, `Secure`, `SameSite=Strict`, `__Host-` prefix; strict Content-Security-Policy and HSTS;
   - brute-force throttles stored in the database; bank accounts on invoices encrypted at rest;
+  - database roles hardened (no public access, no temporary tables, per-role time and connection limits) and
+    every table with company data checked by a test to have Row-Level Security;
+  - Gitleaks scans the whole Git history every night for leaked secrets;
   - an append-only activity log per account that the application cannot modify;
   - hardened XML/ZIP parsing (no DTD or external entities, size and zip-bomb limits), fuzzed with thousands of
     malformed and malicious files;
@@ -182,12 +191,13 @@ flowchart LR
     without them nothing is stored, no invoice is fetched and the attempt is logged.
 - **Privacy (GDPR)** – data export in JSON and Excel, account and company deletion, privacy policy, terms and data
   processing agreement; administrators see accounts, never other people's companies or invoices.
-- **Testing** – 695 automated tests, a generator of fictitious invoices with planted problems and their later
+- **Testing** – 737 automated tests, a generator of fictitious invoices with planted problems and their later
   corrections, and a volume test with 7,560 invoices to keep false alarms low.
-- **Continuous integration** – nightly when the Python code changed (tests on PostgreSQL 17, Bandit, pip-audit), weekly
+- **Continuous integration** – nightly when the Python code changed (tests on PostgreSQL 17, Bandit, pip-audit, Gitleaks), weekly
   OWASP ZAP scan, npm audit and the frontend build when the interface changes; scheduled jobs keep the BNR exchange rates and the INS inflation index up to date.
 - **Performance** – results cached per company and invalidated by database triggers on any change; on a 7,560-invoice
-  company the first report went from 139 s to about 1 s.
+  company the first report went from 139 s to about 1 s; a month's checks now make a third fewer database round trips
+  (281 → 183).
 - **Product details** – Romanian and English everywhere (including emails and PDFs), light and dark themes, a guided
   tour, and undo for accidental answers and uploads.
 
@@ -196,10 +206,10 @@ flowchart LR
 | | |
 |---|---|
 | Checks | ~75 |
-| API endpoints | 70 |
-| Automated tests | 695 |
-| Python | ~35,600 lines |
-| TypeScript | ~12,900 lines |
+| API endpoints | 75 |
+| Automated tests | 737 |
+| Python | ~37,000 lines |
+| TypeScript | ~16,400 lines |
 | Interface languages | 2 (Romanian, English) |
 | Contract languages | 8 |
 
