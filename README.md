@@ -67,10 +67,10 @@ Over **80 deterministic checks**, grouped in five categories. The full list is n
 | **D** | **Risk** | a supplier's invoice asks for payment into a new bank account |
 | **E** | **Review** | a contract is about to renew by itself for another year |
 
-On the landing page these are a **short game**: two documents side by side, you press the row that does not fit, then you
-see what Lacunio says, what is at stake and what to do.
+The landing page shows them **playing by themselves**: two documents side by side, a magnifier compares them row by row and
+stops at what does not fit, then you see what was found, what is at stake and what to do.
 
-<p align="center"><img src="screenshots/02-landing-checks.png" alt="Can you spot the leak before Lacunio does?" width="100%"></p>
+<p align="center"><img src="screenshots/02-landing-checks.png" alt="Five ways you lose money, found in your invoices" width="100%"></p>
 
 Every finding is tracked through **three figures that are never mixed**: *Identified* (calculated by Lacunio),
 *Confirmed* (verified by the user) and, kept apart, *Still lost per month* (calculated: the recurring losses not yet
