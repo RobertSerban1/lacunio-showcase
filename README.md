@@ -131,11 +131,13 @@ elsewhere, next to what the state paid for it in public procurement (**SEAP**).
 | ![Dark mode](screenshots/12-report-dark.png) **Dark mode** | ![English](screenshots/15-report-english.png) **English** interface |
 
 <p align="center">
-  <img src="screenshots/13-mobile-report.png" alt="Mobile – report" width="32%">
+  <img src="screenshots/13-mobile-report.png" alt="Mobile – report" width="31%">
   &nbsp;
-  <img src="screenshots/14-mobile-questions.png" alt="Mobile – questions" width="32%">
+  <img src="screenshots/14-mobile-questions.png" alt="Mobile – questions" width="31%">
+  &nbsp;
+  <img src="screenshots/19-mobile-suppliers.png" alt="Mobile – suppliers" width="31%">
 </p>
-<p align="center"><sub>Responsive from 360 px phones to large desktop screens.</sub></p>
+<p align="center"><sub>On a phone the app has its own layout: a bottom bar, one figure and one action at the top of each screen, the list right below. Checked from 320 px phones to large desktop screens.</sub></p>
 
 ## Architecture
 
@@ -193,7 +195,7 @@ flowchart LR
     without them nothing is stored, no invoice is fetched and the attempt is logged.
 - **Privacy (GDPR)** – data export in JSON and Excel, account and company deletion, privacy policy, terms and data
   processing agreement; administrators see accounts, never other people's companies or invoices.
-- **Testing** – 1,489 automated tests, a generator of fictitious invoices with planted problems and their later
+- **Testing** – 1,492 automated tests, a generator of fictitious invoices with planted problems and their later
   corrections, and a volume test with 7,560 invoices to keep false alarms low.
 - **Continuous integration** – nightly when the Python code changed (tests on PostgreSQL 17, Bandit, pip-audit, Gitleaks), weekly
   OWASP ZAP scan, npm audit and the frontend build when the interface changes; scheduled jobs keep the BNR exchange rates and the INS inflation index up to date.
@@ -209,9 +211,9 @@ flowchart LR
 |---|---|
 | Checks | 80+ |
 | API endpoints | 78 |
-| Automated tests | 1,489 |
+| Automated tests | 1,492 |
 | Python | ~52,000 lines (plus ~22,000 of tests) |
-| TypeScript | ~16,900 lines |
+| TypeScript | ~17,500 lines |
 | Stores in the price index | ~29,000 (19.5 million products) |
 | Interface languages | 2 (Romanian, English) |
 | Contract languages | 8 |

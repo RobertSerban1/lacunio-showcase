@@ -130,11 +130,13 @@ altă parte, alături de cât a plătit statul în achizițiile publice (**SEAP*
 | ![Aspect întunecat](screenshots/12-report-dark.png) **Aspect întunecat** | ![Engleză](screenshots/15-report-english.png) Interfața în **engleză** |
 
 <p align="center">
-  <img src="screenshots/13-mobile-report.png" alt="Telefon – raport" width="32%">
+  <img src="screenshots/13-mobile-report.png" alt="Telefon – raport" width="31%">
   &nbsp;
-  <img src="screenshots/14-mobile-questions.png" alt="Telefon – întrebări" width="32%">
+  <img src="screenshots/14-mobile-questions.png" alt="Telefon – întrebări" width="31%">
+  &nbsp;
+  <img src="screenshots/19-mobile-suppliers.png" alt="Telefon – furnizori" width="31%">
 </p>
-<p align="center"><sub>Merge de la telefoane de 360 px până la cele mai mari ecrane.</sub></p>
+<p align="center"><sub>Pe telefon, aplicația are așezarea ei: o bară jos, o cifră și un singur buton în capul fiecărui ecran, lista imediat dedesubt. Verificată de la telefoane de 320 px până la cele mai mari ecrane.</sub></p>
 
 ## Arhitectura
 
@@ -194,7 +196,7 @@ flowchart LR
     drept nu se păstrează nimic, nu se aduce nicio factură, iar încercarea rămâne în jurnal.
 - **Protecția datelor (GDPR)** – exportul datelor în JSON și Excel, ștergerea contului sau a unei firme, politica de confidențialitate,
   termenii și acordul de prelucrare; administratorul vede conturile, niciodată firmele sau facturile altora.
-- **Teste** – 1.489 de teste automate, un generator de facturi fictive cu probleme plantate (și îndreptările lor din lunile
+- **Teste** – 1.492 de teste automate, un generator de facturi fictive cu probleme plantate (și îndreptările lor din lunile
   următoare) și o probă de volum cu 7.560 de facturi, ca alarmele false să rămână puține.
 - **Integrare continuă** – în fiecare noapte în care s-a schimbat codul Python (testele pe PostgreSQL 17, Bandit, pip-audit, Gitleaks),
   săptămânal o scanare OWASP ZAP, iar npm audit și construirea interfeței când se schimbă interfața; sarcini programate țin la zi cursurile BNR și indicele inflației INS.
@@ -210,9 +212,9 @@ flowchart LR
 |---|---|
 | Verificări | peste 80 |
 | Adrese API | 78 |
-| Teste automate | 1.489 |
+| Teste automate | 1.492 |
 | Python | ~52.000 de rânduri (plus ~22.000 de teste) |
-| TypeScript | ~16.900 de rânduri |
+| TypeScript | ~17.500 de rânduri |
 | Magazine în indexul de prețuri | ~29.000 (19,5 milioane de produse) |
 | Limbile interfeței | 2 (română, engleză) |
 | Limbile contractelor | 8 |
