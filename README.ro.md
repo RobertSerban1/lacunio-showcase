@@ -66,7 +66,7 @@ Peste **80 de verificări deterministe**, în cinci categorii. Lista completă n
 | **D** | **Risc** | factura unui furnizor cere plata într-un cont bancar nou |
 | **E** | **Revizuire cerută** | un contract e pe cale să se prelungească singur încă un an |
 
-Pe pagina de prezentare **se joacă singure**: două documente alăturate, o lupă le compară rând cu rând și se oprește la ce nu
+Pe pagina de prezentare alegi un caz și **vezi cum e verificat**: două documente alăturate, o lupă le compară rând cu rând și se oprește la ce nu
 se leagă, apoi vezi ce a găsit, cât e în joc și ce ai de făcut.
 
 <p align="center"><img src="screenshots/02-landing-checks.png" alt="Cinci feluri în care pierzi bani, găsite din facturi" width="100%"></p>

@@ -67,7 +67,7 @@ Over **80 deterministic checks**, grouped in five categories. The full list is n
 | **D** | **Risk** | a supplier's invoice asks for payment into a new bank account |
 | **E** | **Review** | a contract is about to renew by itself for another year |
 
-The landing page shows them **playing by themselves**: two documents side by side, a magnifier compares them row by row and
+On the landing page you pick a case and **watch it being checked**: two documents side by side, a magnifier compares them row by row and
 stops at what does not fit, then you see what was found, what is at stake and what to do.
 
 <p align="center"><img src="screenshots/02-landing-checks.png" alt="Five ways you lose money, found in your invoices" width="100%"></p>
