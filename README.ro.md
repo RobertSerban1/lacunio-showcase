@@ -112,7 +112,7 @@ altă parte, alături de cât a plătit statul în achizițiile publice (**SEAP*
 - **Același produs, nu unul asemănător.** Fiecare rezultat spune de ce e acolo: același cod de bare, același cod de model,
   aceeași marcă și mărime sau doar cuvinte potrivite. Când pagina nu dovedește, utilizatorul e întrebat o singură dată.
 - **Privat din proiectare.** O căutare nu trimite nimic spre magazine: se face în indexul deja construit, refăcut săptămânal
-  de un job GitHub Actions. La robot ajung doar coduri de produse, niciodată firma, furnizorul sau sumele.
+  de un job GitHub Actions. La robot ajunge doar ce identifică produsul (codul sau marca, felul și mărimea), niciodată firma, furnizorul sau sumele.
 - **Politicos și legal.** Respectă robots.txt, rezervarea pentru extragerea de date (TDM) din legea europeană și termenii
   site-urilor, lasă pauze între cereri, are un buget săptămânal pe magazin și nu ocolește nicio blocare. Limitele (cinci
   magazine pe listă, un număr de căutări pe zi, fără export) sunt explicate în aplicație, fiecare cu motivul sau legea din spate;

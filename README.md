@@ -113,7 +113,7 @@ elsewhere, next to what the state paid for it in public procurement (**SEAP**).
 - **The same product, not a similar one.** Every result says why it is there: same barcode, same model code, same brand
   and size, or just matching words. When the page does not prove it, the user is asked once.
 - **Private by design.** A search sends nothing to any store: it runs on the index already built, refreshed weekly by a
-  GitHub Actions job. Only product codes ever reach the crawler, never the company, the supplier or the amounts.
+  GitHub Actions job. Only what identifies the product reaches the crawler (its code, or brand, kind and size), never the company, the supplier or the amounts.
 - **Polite and lawful.** It respects robots.txt, the EU text and data mining opt-out and the sites' own terms, waits
   between requests, keeps a weekly budget per store and never goes around a block. The limits (five stores per list, a daily
   number of searches, no export) are explained in the app, each with its reason or the law behind it; a public `/radar` page tells sites
