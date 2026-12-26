@@ -19,7 +19,7 @@
 
 ## Ce este
 
-Lacunio e o **automatizare a unui proces de business** pentru firmele din România: automatizează auditul lunar al
+Lacunio e o **automatizare a unui proces de business** pentru firmele din România: automatizează verificarea lunară a
 facturilor pe care firma le **emite și le primește prin e-Factura** (sistemul ANAF, UBL 2.1 / CIUS-RO). Compară fiecare lună cu cele dinainte, cu contractele
 firmei și cu registrele publice și arată **unde se pierd bani** – fiecare constatare cu liniile de factură exacte din
 care a fost calculată.
@@ -143,7 +143,7 @@ flowchart LR
     SPV["ANAF e-Factura (SPV)<br/>OAuth 2.0"] --> API
     Upload["Încărcare XML / ZIP"] --> API
     UI["Aplicația web<br/>React + TypeScript"] <--> API["Serverul API<br/>Python · FastAPI"]
-    API --> Engine["Motorul de audit<br/>reguli fixe + SQL"]
+    API --> Engine["Motorul de verificare<br/>reguli fixe + SQL"]
     Engine --> DB[("PostgreSQL<br/>Row-Level Security<br/>pe firmă")]
     API --> Reg["Registre publice<br/>ANAF · cursuri BNR · inflație INS"]
     API --> Docs["PDF și Excel<br/>dosare, pachetul lunii, export"]

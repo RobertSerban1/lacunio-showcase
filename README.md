@@ -19,7 +19,7 @@
 
 ## What it is
 
-Lacunio is a **business process automation** for Romanian companies: it automates the monthly audit of the invoices a
+Lacunio is a **business process automation** for Romanian companies: it automates the monthly check of the invoices a
 company **issues and receives
 through e-Factura** (the national e-invoicing system run by ANAF, UBL 2.1 / CIUS-RO). It compares every month with the
 previous ones, with the company's contracts and with public registries, and shows **where money is being lost** –
@@ -144,7 +144,7 @@ flowchart LR
     SPV["ANAF e-Factura (SPV)<br/>OAuth 2.0"] --> API
     Upload["XML / ZIP upload"] --> API
     UI["Web app<br/>React + TypeScript"] <--> API["API server<br/>Python · FastAPI"]
-    API --> Engine["Audit engine<br/>deterministic rules + SQL"]
+    API --> Engine["Checking engine<br/>deterministic rules + SQL"]
     Engine --> DB[("PostgreSQL<br/>Row-Level Security<br/>per company")]
     API --> Reg["Public registries<br/>ANAF · BNR rates · INS inflation"]
     API --> Docs["PDF & Excel<br/>dossiers, monthly pack, export"]
