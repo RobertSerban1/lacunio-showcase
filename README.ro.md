@@ -69,7 +69,7 @@ Peste **80 de verificări deterministe**, în cinci categorii. Lista completă n
 Pe pagina de prezentare alegi un caz și **vezi cum e verificat**: două documente alăturate, o lupă le compară rând cu rând și se oprește la ce nu
 se leagă, apoi vezi ce a găsit, cât e în joc și ce ai de făcut.
 
-<p align="center"><img src="screenshots/02-landing-checks.png" alt="Cinci feluri în care pierzi bani, găsite din facturi" width="100%"></p>
+<p align="center"><img src="screenshots/02-landing-checks.png" alt="Cinci categorii de pierderi și riscuri, găsite din facturi" width="100%"></p>
 
 Fiecare constatare e urmărită prin **trei numere care nu se amestecă niciodată**: *Identificat* (calculat de Lacunio),
 *Confirmat* (verificat de om) și, separat, *Se pierde încă, pe lună* (calculat: pierderile care se repetă și nu sunt încă
